@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+
+echo "🔍 Running pre-commit checks..."
+
+echo "📝 Formatting and linting staged files..."
+pnpm lint-staged
+
+echo "🔍 Type checking..."
+pnpm type-check
+
+echo "🧪 Running tests..."
+pnpm test
+
+echo "✅ Pre-commit checks passed!"
+
