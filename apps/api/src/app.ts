@@ -1,15 +1,14 @@
 import { WsEvent } from "@sn/shared";
 import cors from "cors";
-import dotenv from "dotenv";
 import express from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { WebSocketServer } from "ws";
 
-dotenv.config();
+import { env } from "./env.js";
 
 const BUILD_VERSION =
-  process.env.BUILD_VERSION ||
+  env.BUILD_VERSION ||
   `${process.env.npm_package_version || "1.0.0"}-${Date.now()}`;
 
 const app = express();
@@ -37,9 +36,9 @@ app.use(
 );
 
 const corsOptions = {
-  origin: process.env.CORS_ORIGIN
-    ? process.env.CORS_ORIGIN.split(",")
-    : process.env.NODE_ENV === "production"
+  origin: env.CORS_ORIGIN
+    ? env.CORS_ORIGIN.split(",")
+    : env.NODE_ENV === "production"
       ? false
       : ["http://localhost:3000"],
   credentials: true,
@@ -50,7 +49,7 @@ app.use(cors(corsOptions));
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: process.env.NODE_ENV === "production" ? 100 : 1000,
+  max: env.NODE_ENV === "production" ? 100 : 1000,
   message: "Too many requests from this IP, please try again later.",
   standardHeaders: true,
   legacyHeaders: false,
@@ -87,7 +86,7 @@ app.get("/api/health", (_, res) =>
   res.json({ status: "ok", version: BUILD_VERSION })
 );
 
-const PORT = process.env.PORT || 4000;
+const PORT = env.PORT;
 
 const server = app.listen(PORT, () =>
   console.log(`API running on http://localhost:${PORT}`)
@@ -97,17 +96,17 @@ const wss = new WebSocketServer({
   server,
   verifyClient: (info: { origin?: string }) => {
     const origin = info.origin;
-    const allowedOrigins = process.env.CORS_ORIGIN
-      ? process.env.CORS_ORIGIN.split(",")
-      : process.env.NODE_ENV === "production"
+    const allowedOrigins = env.CORS_ORIGIN
+      ? env.CORS_ORIGIN.split(",")
+      : env.NODE_ENV === "production"
         ? []
         : ["http://localhost:3000"];
 
-    if (process.env.NODE_ENV === "production" && !origin) {
+    if (env.NODE_ENV === "production" && !origin) {
       return false;
     }
 
-    if (process.env.NODE_ENV === "development") {
+    if (env.NODE_ENV === "development") {
       return true;
     }
 

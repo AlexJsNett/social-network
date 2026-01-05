@@ -11,5 +11,11 @@ pnpm type-check
 echo "🧪 Running tests..."
 pnpm test
 
+echo ""
 echo "✅ Pre-commit checks passed!"
+echo ""
+echo "📦 Build IDs:"
+echo "   Backend (API):  $(node packages/shared/scripts/get-build-id.cjs apps/api/package.json)"
+echo "   Frontend (Web): $(node packages/shared/scripts/get-build-id.cjs apps/web/package.json)"
+echo ""
 

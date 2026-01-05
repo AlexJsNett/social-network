@@ -8,7 +8,7 @@
       "dependsOn": ["^build", "lint", "test"],
       "outputs": ["dist/**", ".next/**"],
       "cache": false,
-      "env": ["NEXT_PUBLIC_BUILD_ID", "BUILD_VERSION"]
+      "env": ["NEXT_PUBLIC_BUILD_ID", "BUILD_VERSION", "BUILD_MODE"]
     },
     "start": {
       "cache": false,

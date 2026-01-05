@@ -8,6 +8,9 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: ["./src/__tests__/setup.ts"],
+    // Компактный вывод во время build
+    reporters:
+      process.env.CI || process.env.BUILD_MODE ? ["basic"] : ["verbose"],
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],

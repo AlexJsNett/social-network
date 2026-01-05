@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import { generateBuildId } from "@sn/shared";
 
+import "./src/env";
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   reactStrictMode: true,

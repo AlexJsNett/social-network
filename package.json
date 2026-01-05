@@ -5,7 +5,7 @@
   "packageManager": "pnpm@9.0.0",
   "scripts": {
     "dev": "turbo run dev",
-    "build": "turbo build",
+    "build": "./scripts/build-wrapper.sh",
     "start": "turbo run start",
     "lint": "turbo run lint",
     "format": "prettier --write .",
